@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { site, nav } from '../site.config';
+import Icon from './Icon.astro';
+import logo from '../assets/logo.png';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const todayNote = 'Mon–Fri 8–5:30';
+---
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span><Icon name="pin" /> {site.address.street}, {site.address.city}, {site.address.region}</span>
+    <span><Icon name="clock" /> {todayNote}</span>
+    <a href={site.phoneHref}><Icon name="phone" /> {site.phone}</a>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap header__in">
+    <a href="/" class="brand" aria-label={`${site.name} home`}>
+      <Image src={logo} alt={`${site.name} logo`} width={170} loading="eager" />
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul id="nav-list">
+        {nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--yellow header__cta" href={site.phoneHref}><Icon name="phone" /> <span>{site.phone}</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu">
+      <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+    </button>
+  </div>
+</header>
+
+<style>
+  .topbar { background: var(--ink-2); color: #aeb3bc; font-size: 0.88rem; }
+  .topbar__in { display: flex; gap: 1.6rem; justify-content: flex-end; padding: 0.45rem 0; }
+  .topbar span, .topbar a { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; }
+  .topbar a { color: var(--yellow); font-weight: 600; }
+  .topbar :global(svg) { width: 14px; height: 14px; }
+  .header { position: sticky; top: 0; z-index: 50; background: rgb(17 18 20 / 0.96); backdrop-filter: blur(8px); border-bottom: 3px solid var(--yellow); }
+  .header__in { display: flex; align-items: center; gap: 1.5rem; padding: 0.55rem 0; }
+  .brand img { width: 150px; height: auto; }
+  .nav { margin-left: auto; }
+  .nav ul { list-style: none; display: flex; gap: 0.3rem; margin: 0; padding: 0; }
+  .nav a { display: block; color: #e6e8ec; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.5rem 0.85rem; border-radius: 8px; }
+  .nav a:hover, .nav a[aria-current='page'] { color: var(--yellow); }
+  .header__cta { padding: 0.7rem 1.2rem; font-size: 1.15rem; }
+  .menu-btn { display: none; background: none; border: 0; color: #fff; padding: 0.4rem; cursor: pointer; }
+  .menu-btn :global(svg) { width: 30px; height: 30px; }
+  .menu-btn :global(.i-close) { display: none; }
+  @media (max-width: 960px) {
+    .topbar span:first-child { display: none; }
+    .topbar__in { justify-content: space-between; }
+    .header__cta { display: none; }
+    .brand img { width: 120px; }
+    .menu-btn { display: block; margin-left: auto; }
+    .nav { position: absolute; inset: 100% 0 auto 0; background: var(--ink); border-bottom: 3px solid var(--yellow); display: none; }
+    .nav ul { flex-direction: column; padding: 0.75rem 1.25rem 1.25rem; }
+    .nav a { font-size: 1.5rem; padding: 0.7rem 0.2rem; border-bottom: 1px solid var(--ink-3); border-radius: 0; }
+    .header.open .nav { display: block; }
+    .header.open .menu-btn :global(.i-open) { display: none; }
+    .header.open .menu-btn :global(.i-close) { display: block; }
+  }
+</style>
+<script>
+  const header = document.querySelector('.header');
+  const btn = document.querySelector('.menu-btn');
+  btn?.addEventListener('click', () => {
+    const open = header?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(!!open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>

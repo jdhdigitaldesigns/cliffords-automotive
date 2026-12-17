@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTABand from '../components/CTABand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { services } from '../lib/services';
+import heroImg from '../assets/photos/engine-bay-repair.jpg';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: s.title, description: s.body, provider: { '@id': `${site.url}/#business` }, areaServed: 'Muskego, WI' } })),
+}];
+---
+<Base title="Auto Repair Services in Muskego, WI" description="Brakes, check engine diagnostics, engine and transmission repair, electrical, wheel alignment, A/C and oil changes at Clifford's Automotive Repair in Muskego, WI." schema={schema}>
+  <PageHero eyebrow="Our services" title="Everything your vehicle needs, under one roof" lead="Domestic and foreign cars, trucks and SUVs. Every job starts with an honest diagnosis and a phone call before any work begins." image={heroImg} alt="Engine bay of a vehicle being repaired at Clifford's">
+    <div class="btn-row"><a class="btn btn--yellow" href={site.phoneHref}><Icon name="phone" /> {site.phone}</a></div>
+  </PageHero>
+
+  <nav class="jump" aria-label="Jump to a service">
+    <div class="wrap jump__in">
+      {services.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="wrap list">
+      {services.map((s, i) => (
+        <article id={s.id} class:list={['svc', { 'svc--flip': i % 2 === 1, 'svc--noimg': !s.image }]}>
+          {s.image && (
+            <div class="photo svc__img"><Image src={s.image.src} alt={s.image.alt} widths={[500, 900]} sizes="(max-width: 900px) 90vw, 520px" /></div>
+          )}
+          <div class="svc__body">
+            <span class="svc__icon"><Icon name={s.icon} /></span>
+            <h2>{s.title}</h2>
+            <p class="lead">{s.body}</p>
+            <ul class="check-list">{s.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="wrap center">
+      <span class="eyebrow">Don’t see it listed?</span>
+      <h2>Just ask</h2>
+      <p class="lead">If it has wheels and an engine, chances are we can help. Give us a call and tell us what’s going on.</p>
+      <a class="btn btn--dark" href={site.phoneHref}><Icon name="phone" /> {site.phone}</a>
+    </div>
+  </section>
+
+  <CTABand />
+</Base>
+<style>
+  .jump { position: sticky; top: 72px; z-index: 40; background: #fff; border-bottom: 1px solid var(--line); }
+  .jump__in { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.7rem 0; scrollbar-width: none; }
+  .jump a { flex: none; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--paper-2); color: var(--ink); }
+  .jump a:hover { background: var(--yellow); }
+  .list { display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
+  .svc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; scroll-margin-top: 150px; }
+  .svc--flip .svc__img { order: 2; }
+  .svc--noimg { grid-template-columns: 1fr; max-width: 760px; }
+  .svc__img { aspect-ratio: 4 / 3; }
+  .svc__icon { width: 54px; height: 54px; border-radius: 12px; background: var(--yellow); color: var(--ink); display: grid; place-items: center; margin-bottom: 1rem; }
+  .svc__icon :global(svg) { width: 28px; height: 28px; }
+  .svc .lead { font-size: 1.1rem; }
+  .svc .check-list { grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; }
+  @media (max-width: 860px) { .svc { grid-template-columns: 1fr; } .svc--flip .svc__img { order: 0; } .jump { top: 62px; } }
+  @media (max-width: 520px) { .svc .check-list { grid-template-columns: 1fr; } }
+</style>

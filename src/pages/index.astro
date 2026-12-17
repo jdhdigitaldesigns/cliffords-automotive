@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ReviewCards from '../components/ReviewCards.astro';
+import CTABand from '../components/CTABand.astro';
+import { site, reviewHighlights } from '../site.config';
+import { services } from '../lib/services';
+import hero from '../assets/photos/cliffords-automotive-shop-muskego-exterior.jpg';
+import owner from '../assets/photos/forrest-sirovina-owner-shop.jpg';
+import front from '../assets/photos/cliffords-building-front-close.jpg';
+import alignment from '../assets/photos/wheel-alignment-rig.jpg';
+import trans from '../assets/photos/replacement-transmission.jpg';
+import winter from '../assets/photos/cliffords-shop-winter-night.jpg';
+import side from '../assets/photos/cliffords-building-side.jpg';
+import heads from '../assets/photos/engine-cylinder-heads-rebuild.jpg';
+---
+<Base title="Clifford's Automotive Repair | Honest Auto Repair in Muskego, WI" description="Locally owned auto repair shop in Muskego, WI. Rated 4.8 stars on Google. Brakes, check engine lights, engine & transmission repair, alignments, A/C and maintenance. Call (262) 679-3456.">
+  <section class="hero">
+    <Image src={hero} alt="Clifford's Automotive Repair shop building on Saturn Drive in Muskego" widths={[800, 1400, 1900]} sizes="100vw" class="hero__bg" loading="eager" fetchpriority="high" />
+    <div class="wrap hero__in">
+      <span class="eyebrow">Muskego, Wisconsin</span>
+      <h1>Honest auto repair<br /> <span>you can trust.</span></h1>
+      <p class="lead">Locally owned and run by people who treat your car like their own. Fair prices, straight answers and only the work your vehicle actually needs.</p>
+      <div class="btn-row">
+        <a class="btn btn--yellow" href={site.phoneHref}><Icon name="phone" /> Call {site.phone}</a>
+        <a class="btn btn--ghost" href="/contact">Request service <Icon name="arrow" /></a>
+      </div>
+      <a class="rating" href={site.mapsUrl} target="_blank" rel="noopener">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <strong>{site.rating.value}</strong> from {site.rating.count} Google reviews
+      </a>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Shop details">
+    <div class="wrap strip__in">
+      <div><Icon name="clock" /><span><strong>Mon–Fri</strong> 8:00 AM – 5:30 PM</span></div>
+      <div><Icon name="pin" /><span><strong>{site.address.street}</strong> {site.address.city}, WI</span></div>
+      <div><Icon name="car" /><span><strong>Domestic & foreign</strong> cars, trucks & SUVs</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">What we fix</span>
+          <h2>Full-service auto repair</h2>
+        </div>
+        <p class="lead">From a quick oil change to a full transmission replacement, the work is done right here in our Muskego shop.</p>
+      </div>
+      <div class="grid grid-4 svc">
+        {services.map((s) => (
+          <a class="svc__card" href={`/services#${s.id}`}>
+            <span class="svc__icon"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="svc__more">Learn more <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark why">
+    <div class="wrap grid grid-2">
+      <div class="why__photos">
+        <div class="photo why__a"><Image src={front} alt="Front of the Clifford's Automotive shop with its yellow logo" widths={[500, 900]} sizes="(max-width: 900px) 90vw, 560px" /></div>
+        <div class="photo why__b"><Image src={alignment} alt="Wheel alignment equipment mounted on a vehicle in the shop" widths={[400, 700]} sizes="(max-width: 900px) 45vw, 300px" /></div>
+      </div>
+      <div>
+        <span class="eyebrow">Why Clifford’s</span>
+        <h2>The local shop your neighbors recommend</h2>
+        <p class="lead">Muskego drivers keep coming back for the same reasons, year after year.</p>
+        <ul class="why__list">
+          <li><Icon name="shield" /><div><h3>Honest recommendations</h3><p>We show you what we find and won’t sell you work you don’t need.</p></div></li>
+          <li><Icon name="dollar" /><div><h3>Fair, upfront pricing</h3><p>Quality repairs for much less than the dealer, with no surprises on the bill.</p></div></li>
+          <li><Icon name="talk" /><div><h3>We call before we fix</h3><p>You’ll hear from us with findings and an estimate before any work begins.</p></div></li>
+          <li><Icon name="wrench" /><div><h3>Fast turnaround</h3><p>We do our best to squeeze in breakdowns and get you back on the road quickly.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--grey">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Reviews</span>
+        <h2>Rated {site.rating.value} stars on Google</h2>
+        <ul class="highlights">
+          {reviewHighlights.map((h) => <li>“{h}”</li>)}
+        </ul>
+      </div>
+      <ReviewCards limit={3} />
+      <div class="center more"><a class="btn btn--outline" href="/reviews">Read more reviews <Icon name="arrow" /></a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div>
+        <span class="eyebrow">Meet the owner</span>
+        <h2>Under new ownership. Same great service.</h2>
+        <p>Clifford’s has been a Muskego favorite for years, and today it’s owned and run by <strong>{site.owner}</strong>. Forrest and his crew have kept everything customers loved about the shop: honest advice, careful work and prices that make sense.</p>
+        <p>Whether it’s your daily driver, the family SUV or a work truck, you’ll deal directly with the people working on your vehicle.</p>
+        <a class="btn btn--dark" href="/about">About the shop <Icon name="arrow" /></a>
+      </div>
+      <div class="photo owner"><Image src={owner} alt={`${site.owner}, owner of Clifford's Automotive Repair, celebrating in the shop`} widths={[500, 900]} sizes="(max-width: 900px) 90vw, 540px" /></div>
+    </div>
+  </section>
+
+  <section class="section section--grey visit">
+    <div class="wrap grid grid-2">
+      <div>
+        <span class="eyebrow">Visit us</span>
+        <h2>Find the shop</h2>
+        <p class="lead">We’re on Saturn Drive in Muskego. Look for the black building with the yellow Clifford’s logo.</p>
+        <div class="visit__info">
+          <div><Icon name="pin" /><div><strong>Address</strong><br /><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</a></div></div>
+          <div><Icon name="clock" /><div><strong>Hours</strong><br />Monday – Friday: 8:00 AM – 5:30 PM<br />Saturday & Sunday: Closed</div></div>
+          <div><Icon name="phone" /><div><strong>Phone</strong><br /><a href={site.phoneHref}>{site.phone}</a></div></div>
+        </div>
+        <a class="btn btn--yellow" href={site.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> Get directions</a>
+      </div>
+      <div class="map">
+        <iframe src={site.mapsEmbed} title="Map to Clifford's Automotive Repair" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-label="Inside the shop">
+    <div class="photo"><Image src={trans} alt="Replacement transmission ready for install" widths={[400, 700]} sizes="(max-width: 700px) 50vw, 25vw" /></div>
+    <div class="photo"><Image src={winter} alt="Clifford's shop decorated for winter at night" widths={[400, 700]} sizes="(max-width: 700px) 50vw, 25vw" /></div>
+    <div class="photo"><Image src={heads} alt="Cylinder heads on the bench during an engine repair" widths={[400, 700]} sizes="(max-width: 700px) 50vw, 25vw" /></div>
+    <div class="photo"><Image src={side} alt="Side view of the Clifford's Automotive building" widths={[400, 700]} sizes="(max-width: 700px) 50vw, 25vw" /></div>
+  </section>
+
+  <CTABand />
+</Base>
+
+<style>
+  .hero { position: relative; isolation: isolate; color: #fff; min-height: min(86vh, 760px); display: flex; align-items: center; overflow: hidden; }
+  .hero :global(.hero__bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; z-index: -2; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(95deg, rgb(17 18 20 / 0.94) 0%, rgb(17 18 20 / 0.8) 45%, rgb(17 18 20 / 0.2) 100%); }
+  .hero__in { padding: 5rem 0; }
+  .hero h1 { color: #fff; }
+  .hero h1 span { color: var(--yellow); }
+  .hero .lead { color: #d6dae0; margin-bottom: 1.8rem; }
+  .rating { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.8rem; color: #e6e8ec; text-decoration: none; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.15); padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.95rem; }
+  .rating strong { color: #fff; }
+
+  .strip { background: var(--yellow); }
+  .strip__in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.1rem 0; }
+  .strip__in > div { display: flex; align-items: center; gap: 0.7rem; color: var(--ink); font-size: 0.98rem; }
+  .strip__in strong { display: block; font-family: var(--display); font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.1; }
+  .strip :global(svg) { width: 30px; height: 30px; flex: none; }
+  @media (max-width: 760px) { .strip__in { grid-template-columns: 1fr; } }
+
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 2.5rem; }
+  .head .lead { max-width: 46ch; margin: 0; }
+  .svc__card { display: flex; flex-direction: column; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+  .svc__card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--yellow); }
+  .svc__icon { width: 54px; height: 54px; border-radius: 12px; background: var(--ink); color: var(--yellow); display: grid; place-items: center; margin-bottom: 1rem; }
+  .svc__icon :global(svg) { width: 28px; height: 28px; }
+  .svc__card h3 { font-size: 1.45rem; margin-bottom: 0.35rem; }
+  .svc__card p { color: var(--muted); font-size: 0.97rem; flex: 1; }
+  .svc__more { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+  .svc__more :global(svg) { width: 16px; height: 16px; transition: transform 0.2s; }
+  .svc__card:hover .svc__more :global(svg) { transform: translateX(4px); }
+
+  .why__photos { position: relative; padding-bottom: 18%; }
+  .why__a { aspect-ratio: 4 / 3.4; width: 86%; }
+  .why__b { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; border: 6px solid var(--ink); }
+  .why__list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.3rem; }
+  .why__list li { display: flex; gap: 1rem; }
+  .why__list :global(svg) { width: 44px; height: 44px; flex: none; color: var(--ink); background: var(--yellow); border-radius: 10px; padding: 9px; }
+  .why__list h3 { font-size: 1.35rem; margin-bottom: 0.15rem; }
+  .why__list p { margin: 0; color: #b5bac3; }
+
+  .highlights { list-style: none; padding: 0; margin: 0 0 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+  .highlights li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.95rem; color: var(--ink); font-weight: 500; }
+  .more { margin-top: 2.2rem; }
+
+  .owner { aspect-ratio: 1; }
+
+  .visit__info { display: grid; gap: 1.1rem; margin: 1.5rem 0 1.8rem; }
+  .visit__info > div { display: flex; gap: 0.9rem; }
+  .visit__info :global(svg) { width: 24px; height: 24px; flex: none; margin-top: 0.2rem; color: var(--yellow-2); }
+  .visit__info a { text-decoration: none; }
+  .visit__info a:hover { text-decoration: underline; }
+  .map { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); min-height: 420px; background: #dde0e4; }
+  .map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .gallery .photo { border-radius: 0; box-shadow: none; aspect-ratio: 1; }
+  @media (max-width: 700px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+</style>

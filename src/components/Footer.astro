@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { site, nav } from '../site.config';
+import Icon from './Icon.astro';
+import logo from '../assets/logo.png';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <Image src={logo} alt={`${site.name} logo`} width={200} class="footer__logo" />
+      <p>Honest, locally owned auto repair for domestic and foreign vehicles in Muskego and the surrounding communities.</p>
+      <a class="social" href={site.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Follow us on Facebook</a>
+    </div>
+    <div>
+      <h3>Visit the shop</h3>
+      <p><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</a></p>
+      <p><a href={site.phoneHref} class="footer__phone">{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <ul class="hours">
+        {site.hours.map((h) => <li><span>{h.days}</span><span>{h.time}</span></li>)}
+      </ul>
+      <p class="small">Appointments recommended.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul class="links">
+        <li><a href="/">Home</a></li>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <span>© {year} {site.legalName}. All rights reserved.</span>
+    <span>Serving {site.serviceArea.slice(0, 5).join(' · ')}</span>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--ink); color: #a9afb9; padding: 4rem 0 6rem; font-size: 0.97rem; border-top: 4px solid var(--yellow); }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; gap: 2.5rem; }
+  .footer h3 { color: #fff; font-size: 1.35rem; margin-bottom: 0.8rem; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { color: var(--yellow); }
+  .footer :global(.footer__logo) { width: 180px; margin-bottom: 1rem; }
+  .footer__phone { font-family: var(--display); font-size: 1.6rem; font-weight: 700; color: var(--yellow); }
+  .social { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; }
+  .social :global(svg) { width: 18px; height: 18px; }
+  .hours, .links { list-style: none; padding: 0; margin: 0 0 0.8rem; }
+  .hours li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--ink-3); padding: 0.35rem 0; }
+  .hours li span:last-child { color: #fff; }
+  .links li { padding: 0.2rem 0; }
+  .small { font-size: 0.85rem; }
+  .footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--ink-3); margin-top: 2.5rem; padding-top: 1.5rem; font-size: 0.85rem; }
+  @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
+  @media (min-width: 961px) { .footer { padding-bottom: 3rem; } }
+</style>

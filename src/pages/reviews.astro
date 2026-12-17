@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewCards from '../components/ReviewCards.astro';
+import CTABand from '../components/CTABand.astro';
+import Icon from '../components/Icon.astro';
+import { site, reviewHighlights } from '../site.config';
+import heroImg from '../assets/photos/cliffords-building-front-close.jpg';
+---
+<Base title="Customer Reviews | Clifford's Automotive Repair, Muskego WI" description={`Clifford's Automotive Repair is rated ${site.rating.value} stars from ${site.rating.count} Google reviews. See what Muskego drivers say about our honest, affordable auto repair.`}>
+  <PageHero eyebrow="Reviews" title="Don’t take our word for it" image={heroImg} alt="Front of Clifford's Automotive Repair" position="center 35%">
+    <div class="score">
+      <span class="score__num">{site.rating.value}</span>
+      <div><span class="stars" aria-hidden="true">★★★★★</span><br />{site.rating.count} reviews on Google</div>
+    </div>
+  </PageHero>
+
+  <section class="section section--grey">
+    <div class="wrap">
+      <ul class="highlights">{reviewHighlights.map((h) => <li>“{h}”</li>)}</ul>
+      <ReviewCards />
+      <div class="center more btn-row">
+        <a class="btn btn--dark" href={site.mapsUrl} target="_blank" rel="noopener">See all reviews on Google <Icon name="arrow" /></a>
+        <a class="btn btn--outline" href={site.mapsUrl} target="_blank" rel="noopener">Leave us a review</a>
+      </div>
+    </div>
+  </section>
+  <CTABand />
+</Base>
+<style>
+  .score { display: inline-flex; align-items: center; gap: 1rem; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.15); border-radius: var(--radius); padding: 0.9rem 1.3rem; color: #d6dae0; }
+  .score__num { font-family: var(--display); font-weight: 700; font-size: 3.4rem; line-height: 1; color: #fff; }
+  .score .stars { font-size: 1.3rem; }
+  .highlights { list-style: none; padding: 0; margin: 0 0 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+  .highlights li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.95rem; color: var(--ink); font-weight: 500; }
+  .more { margin-top: 2.5rem; justify-content: center; }
+</style>

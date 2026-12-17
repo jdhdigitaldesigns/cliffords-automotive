@@ -1,0 +1,52 @@
+---
+import { site } from '../site.config';
+const { action, accessKey } = site.contactForm;
+---
+<form class="cform" action={action} method="POST">
+  <input type="hidden" name="access_key" value={accessKey} />
+  <input type="hidden" name="subject" value="New service request from the website" />
+  <input type="hidden" name="from_name" value={site.name + ' website'} />
+  <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="row">
+    <label>Name<input name="name" required autocomplete="name" /></label>
+    <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+  </div>
+  <label>Email<input name="email" type="email" autocomplete="email" /></label>
+  <div class="row">
+    <label>Vehicle (year, make, model)<input name="vehicle" placeholder="e.g. 2016 Ford F-150" /></label>
+    <label>Preferred day<input name="preferred_day" type="date" /></label>
+  </div>
+  <label>What’s going on with your vehicle?<textarea name="message" rows="5" required placeholder="Noises, warning lights, the service you need…"></textarea></label>
+  <button class="btn btn--yellow" type="submit">Send request</button>
+  <p class="note" role="status">We’ll call you back to confirm a time. Need help sooner? Call <a href={site.phoneHref}>{site.phone}</a>.</p>
+</form>
+<style>
+  .cform { display: grid; gap: 1rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  input, textarea { font: inherit; font-weight: 400; padding: 0.8rem 0.9rem; border: 1.5px solid #cfd3da; border-radius: 10px; background: #fff; width: 100%; }
+  input:focus, textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgb(255 206 8 / 0.55); }
+  .cform button { justify-self: start; }
+  .botcheck { display: none; }
+  .note { font-size: 0.92rem; color: var(--muted); margin: 0; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+</style>
+<script>
+  // Submit without leaving the page; falls back to a normal POST without JS.
+  const form = document.querySelector<HTMLFormElement>('.cform');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const note = form.querySelector('.note')!;
+    const btn = form.querySelector('button')!;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error();
+      form.reset();
+      note.innerHTML = '<strong>Thanks! Your request was sent.</strong> We’ll call you to confirm a time.';
+    } catch {
+      note.innerHTML = 'Sorry, that didn’t go through. Please call us at <a href="tel:+12626793456">(262) 679-3456</a>.';
+    } finally { btn.disabled = false; btn.textContent = 'Send request'; }
+  });
+</script>

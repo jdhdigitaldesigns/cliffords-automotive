@@ -1,0 +1,25 @@
+---
+import { reviews } from '../site.config';
+interface Props { limit?: number; dark?: boolean }
+const { limit = reviews.length, dark = false } = Astro.props;
+---
+<div class:list={['grid grid-3 reviews', { dark }]}>
+  {reviews.slice(0, limit).map((r) => (
+    <figure class="review">
+      <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>“{r.quote}”</blockquote>
+      <figcaption>{r.name} <span>· Google review</span></figcaption>
+    </figure>
+  ))}
+</div>
+<style>
+  .review { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; gap: 0.8rem; }
+  .review blockquote { margin: 0; color: var(--text); flex: 1; }
+  .review figcaption { font-weight: 700; color: var(--ink); }
+  .review figcaption span { font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+  .stars { font-size: 1.15rem; }
+  .dark .review { background: var(--ink-2); border-color: var(--ink-3); }
+  .dark .review blockquote { color: #d3d7de; }
+  .dark .review figcaption { color: #fff; }
+  .dark .review figcaption span { color: #8e95a1; }
+</style>

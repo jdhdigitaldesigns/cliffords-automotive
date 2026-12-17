@@ -1,0 +1,18 @@
+---
+import { site } from '../site.config';
+import Icon from './Icon.astro';
+---
+<div class="mbar" aria-label="Quick contact">
+  <a href={site.phoneHref} class="mbar__call"><Icon name="phone" /> Call now</a>
+  <a href="/contact" class="mbar__book"><Icon name="calendar" /> Request service</a>
+</div>
+<style>
+  .mbar { display: none; }
+  @media (max-width: 960px) {
+    .mbar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; inset: auto 0 0 0; z-index: 60; box-shadow: 0 -6px 20px rgb(0 0 0 / 0.25); }
+    .mbar a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.95rem; font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; }
+    .mbar :global(svg) { width: 20px; height: 20px; }
+    .mbar__call { background: var(--yellow); color: var(--ink); }
+    .mbar__book { background: var(--ink); color: #fff; }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import heroImg from '../assets/photos/cliffords-automotive-shop-muskego-exterior.jpg';
+---
+<Base title="Contact & Schedule Service | Clifford's Automotive Repair" description={`Schedule auto repair in Muskego, WI. Call Clifford's Automotive Repair at ${site.phone} or send a service request online. ${site.address.street}, Muskego.`}>
+  <PageHero eyebrow="Contact" title="Schedule your service" lead="Call the shop for the fastest answer, or send a request and we’ll call you back to set up a time." image={heroImg} alt="Clifford's Automotive Repair shop in Muskego" position="60% 45%" />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div class="card formcard">
+        <h2>Request service</h2>
+        <ContactForm />
+      </div>
+      <aside class="side">
+        <a class="callbox" href={site.phoneHref}>
+          <Icon name="phone" />
+          <span>Call the shop<strong>{site.phone}</strong></span>
+        </a>
+        <div class="card">
+          <h3>Address</h3>
+          <p><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</a></p>
+          <h3>Hours</h3>
+          <ul class="hours">{site.hours.map((h) => <li><span>{h.days}</span><strong>{h.time}</strong></li>)}</ul>
+          <h3>Email</h3>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="mapwrap">
+    <iframe src={site.mapsEmbed} title="Map to Clifford's Automotive Repair" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</Base>
+<style>
+  .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: start; }
+  .formcard { padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow); }
+  .side { display: grid; gap: 1.2rem; }
+  .callbox { display: flex; align-items: center; gap: 1rem; background: var(--yellow); color: var(--ink); text-decoration: none; border-radius: var(--radius); padding: 1.3rem 1.5rem; font-weight: 600; }
+  .callbox :global(svg) { width: 38px; height: 38px; flex: none; }
+  .callbox strong { display: block; font-family: var(--display); font-size: 2rem; line-height: 1.05; }
+  .side h3 { font-size: 1.25rem; margin: 0 0 0.3rem; }
+  .side p { margin-bottom: 1.2rem; }
+  .side a { text-decoration: none; }
+  .side a:hover { text-decoration: underline; }
+  .hours { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+  .hours li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+  .mapwrap iframe { display: block; width: 100%; height: 420px; border: 0; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+</style>

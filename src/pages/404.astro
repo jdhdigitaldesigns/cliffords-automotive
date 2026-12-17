@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+<Base title="Page not found">
+  <section class="section center">
+    <div class="wrap">
+      <span class="eyebrow">404</span>
+      <h1>Wrong turn</h1>
+      <p class="lead">We couldn’t find that page. Let’s get you back on the road.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn--dark" href="/">Back to home</a>
+        <a class="btn btn--yellow" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTABand from '../components/CTABand.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import heroImg from '../assets/photos/cliffords-building-side.jpg';
+import owner from '../assets/photos/forrest-sirovina-owner-shop.jpg';
+import winter from '../assets/photos/cliffords-shop-winter-night.jpg';
+import heads from '../assets/photos/engine-cylinder-heads-rebuild.jpg';
+---
+<Base title="About Clifford's Automotive Repair | Muskego, WI" description={`Meet ${site.owner} and the crew at Clifford's Automotive Repair, a locally owned auto repair shop in Muskego, Wisconsin.`}>
+  <PageHero eyebrow="About us" title="A neighborhood shop built on trust" lead="Clifford’s is the kind of place where customers become regulars, and regulars send their kids." image={heroImg} alt="Clifford's Automotive Repair building in Muskego" position="center 40%" />
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="photo owner"><Image src={owner} alt={`${site.owner}, owner of Clifford's Automotive Repair`} widths={[500, 900]} sizes="(max-width: 900px) 90vw, 540px" /></div>
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Under new ownership. Same Clifford’s.</h2>
+        <p>For years, drivers around Muskego have trusted Clifford’s to keep their vehicles running. Today the shop is owned and operated by <strong>{site.owner}</strong>, who took over with one goal: keep the honest, no-nonsense service that earned Clifford’s its reputation.</p>
+        <p>Long-time customers say it best: it’s the same great service they’ve always gotten. We still call before we fix, still explain what we find in plain English, and still only recommend the work your vehicle actually needs.</p>
+        <p>We work on domestic and foreign cars, trucks and SUVs, from routine oil changes to engine, transmission and electrical repairs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">How we work</span>
+        <h2>What you can expect</h2>
+      </div>
+      <div class="grid grid-4 promise">
+        <div><span>01</span><h3>We listen</h3><p>Tell us what you’re hearing, feeling or seeing. The details help us find the problem faster.</p></div>
+        <div><span>02</span><h3>We diagnose</h3><p>We inspect and test to find the real cause, not just the symptom.</p></div>
+        <div><span>03</span><h3>We call you</h3><p>You get a clear explanation and estimate. Nothing happens without your OK.</p></div>
+        <div><span>04</span><h3>We fix it right</h3><p>Quality parts, careful work and your vehicle back on the road quickly.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div>
+        <span class="eyebrow">Good to know</span>
+        <h2>Shop details</h2>
+        <ul class="facts">
+          <li><Icon name="clock" /><div><strong>Open Monday – Friday</strong><br />8:00 AM – 5:30 PM. Appointments recommended.</div></li>
+          <li><Icon name="card" /><div><strong>Easy payment</strong><br />Credit cards, debit cards and mobile payments (Apple Pay / Google Pay) accepted.</div></li>
+          <li><Icon name="access" /><div><strong>Accessible</strong><br />Wheelchair-accessible entrance, parking and restroom.</div></li>
+          <li><Icon name="car" /><div><strong>All makes</strong><br />Domestic and foreign cars, trucks, SUVs and work vehicles.</div></li>
+        </ul>
+      </div>
+      <div class="pair">
+        <div class="photo"><Image src={heads} alt="Engine cylinder heads on the workbench" widths={[400, 700]} sizes="(max-width: 900px) 45vw, 270px" /></div>
+        <div class="photo"><Image src={winter} alt="Clifford's shop with a holiday wreath on a snowy night" widths={[400, 700]} sizes="(max-width: 900px) 45vw, 270px" /></div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand title="Come see why people stick with Clifford’s" />
+</Base>
+<style>
+  .owner { aspect-ratio: 1; }
+  .promise { margin-top: 2.5rem; }
+  .promise > div { border-top: 3px solid var(--yellow); padding-top: 1.2rem; }
+  .promise span { font-family: var(--display); font-size: 2.6rem; font-weight: 700; color: var(--yellow); line-height: 1; }
+  .promise h3 { margin: 0.4rem 0 0.4rem; }
+  .promise p { color: #b5bac3; margin: 0; }
+  .facts { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.2rem; }
+  .facts li { display: flex; gap: 0.9rem; }
+  .facts :global(svg) { width: 42px; height: 42px; flex: none; color: var(--ink); background: var(--yellow); border-radius: 10px; padding: 9px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pair .photo { aspect-ratio: 3 / 4; }
+  .pair .photo:last-child { margin-top: 3rem; }
+</style>
