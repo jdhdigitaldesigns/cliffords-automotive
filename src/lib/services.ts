@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import brakes from '../assets/photos/brake-rotor.jpg';
 import engine from '../assets/photos/engine-cylinder-heads-rebuild.jpg';
 import engineBay from '../assets/photos/engine-bay-repair.jpg';
 import transmission from '../assets/photos/transmission-install.jpg';
@@ -25,7 +24,6 @@ export const services: Service[] = [
     short: 'Pads, rotors, calipers and lines, with only the work you actually need.',
     body: 'Squealing, grinding or a soft pedal? We inspect the whole system and tell you straight what needs doing now and what can wait.',
     items: ['Brake pads & rotors', 'Calipers & hardware', 'Brake lines & fluid flush', 'ABS diagnostics'],
-    image: { src: brakes, alt: 'New brake rotor installed on a vehicle hub' },
   },
   {
     id: 'diagnostics',

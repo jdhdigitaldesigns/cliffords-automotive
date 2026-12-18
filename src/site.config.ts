@@ -65,7 +65,10 @@ export const nav = [
   { href: '/contact', label: 'Contact' },
 ];
 
-/** Real Google reviews (Dec 2026), shortened where marked with an ellipsis. */
+/**
+ * Real Google reviews (Dec 2026), quoted word for word.
+ * "…" marks where text was left out. Keep them exact when editing.
+ */
 export const reviews = [
   {
     quote:
@@ -74,7 +77,7 @@ export const reviews = [
   },
   {
     quote:
-      'Top notch! These guys were awesome to work with. They had my car fixed and back to me incredibly fast! Trustworthy, friendly, accommodating, fair.',
+      "Top notch! These guys were awesome to work with - they had my car fixed and back to me incredibly fast! Trustworthy, friendly, accommodating, fair. I know where I'll be headed the next time I need work done on my car! Thank you, Cliffords!!",
     name: 'Collin S.',
   },
   {
@@ -84,17 +87,17 @@ export const reviews = [
   },
   {
     quote:
-      'Snuck me in last minute with a tire issue. Very friendly staff. Pricing was very reasonable. Back on the road in my service truck in no time.',
+      'Snuck me in last minute with a tire issue. Very friendly staff. Pricing was very reasonable. Would use again and highly recommend. Back on the road in my service truck in no time.',
     name: 'Jeff B.',
   },
   {
     quote:
-      'Forrest is the BEST!! Him and his guys do a great job. Kind, honest and always go above and beyond to take care of their customers.',
+      'Forrest is the BEST!! Him and his guys do a great job. … always go above and beyond to take care of their customers.',
     name: 'Kelly T.',
   },
   {
     quote:
-      'It is great to find an honest mechanic who does great work at fair prices. It is currently under new ownership and I am happy to say it is the same great service I have always gotten… My car is running like new again.',
+      "It is great to find an honest mechanic who does great work at fair prices. … It is currently under new ownership and am happy to say it is the same great service I have always gotten. … My car is running like new again and couldn't be happier.",
     name: 'John S.',
   },
 ];
